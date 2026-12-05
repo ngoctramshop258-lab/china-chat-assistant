@@ -16,6 +16,11 @@ Gõ tiếng Việt → câu tiếng Trung tự nhiên để gửi shop. Shop tr�
 
 Chi tiết trung thực về những gì đã/chưa làm: [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
+## Dùng ngay
+- **Điện thoại / máy tính (PWA):** https://ngoctramshop258-lab.github.io/china-chat-assistant/ → “Thêm vào màn hình chính”
+- **Windows:** tải MSI/EXE trong tab **Actions → Desktop Windows → Artifacts** (hoặc mục Releases)
+- **Chrome Extension:** tải zip trong **Actions → CI → Artifacts**, cài theo docs/INSTALL.md
+
 ## Bắt đầu nhanh
 ```bash
 corepack enable && pnpm install

@@ -1,6 +1,6 @@
 # DEVELOPMENT_STATUS
 
-Cập nhật: 2026-12-05 (phiên 2) · Phiên bản: 0.1.0 (MVP + Windows)
+Cập nhật: 2026-12-05 (phiên 2, sau khi lên GitHub) · Phiên bản: 0.1.0 (MVP + Windows)
 
 ## Đã hoàn thành và đã kiểm thử
 
@@ -52,7 +52,7 @@ Bộ dữ liệu kiểm thử: `tests/fixtures/dataset.json` (giản thể, ph�
 
 | Hạng mục | Tình trạng | Ghi chú |
 |---|---|---|
-| Windows: build MSI/EXE lần đầu và chạy thử trên Windows 10/11 thật | ⏳ | Mã nguồn + workflow xong; cần repo GitHub để chạy `desktop-windows.yml` |
+| Windows: chạy thử trên Windows 10/11 thật | ⏳ | MSI/EXE đã build thành công trên GitHub Actions (`windows-latest`, run 47518951371), test cũng đạt trên Windows. Chưa có ai cài và dùng thử |
 | Windows: tự cập nhật phiên bản | ❌ | Cần khóa ký (tauri signer) lưu trong GitHub Secrets + bản phát hành công khai. Làm sau khi chốt repo công khai/riêng tư |
 | Windows: ký số file cài đặt | ❌ | Cần chứng thư số trả phí; hiện SmartScreen sẽ cảnh báo |
 | Windows: đổi phím tắt trong Cài đặt | ❌ | Hiện cố định Ctrl+Shift+Space |
@@ -60,7 +60,7 @@ Bộ dữ liệu kiểm thử: `tests/fixtures/dataset.json` (giản thể, ph�
 | Kiểm thử extension trên **website thật** | ❌ | Cần chạy trên máy có mạng; ghi kết quả từng site vào đây |
 | Nút dịch riêng cho từng tin nhắn trong khung chat của từng sàn | ❌ | Cần selector riêng cho từng site sau khi khảo sát DOM thật. Hiện có: bôi đen + dịch trang (tự dịch tin mới) |
 | Extension: chụp vùng màn hình + OCR ngay trong tiện ích | ❌ | Hiện hướng dẫn dùng OCR trong PWA |
-| Hosting PWA (HTTPS) để cài lên iPhone/Android | ❌ | Cần tài khoản GitHub Pages/Cloudflare Pages của chủ dự án |
+| Hosting PWA (HTTPS) | ✅ | GitHub Pages: https://ngoctramshop258-lab.github.io/china-chat-assistant/ (workflow deploy thành công; chưa mở thử từ thiết bị thật) |
 | Google Drive Sync (tùy chọn) | ❌ | Hiện có sao lưu/nhập thủ công (đủ cho bản đầu theo Phần 11) |
 | Xuất file .xlsx thật | ⚠ | Đang xuất CSV UTF-8 có BOM (Excel mở trực tiếp). Tránh thư viện `xlsx` bản npm có lỗ hổng đã biết |
 | Dịch video phụ đề | ❌ | Ngoài phạm vi MVP |
