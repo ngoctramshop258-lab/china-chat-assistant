@@ -147,3 +147,26 @@ describe("TranslationEngine", () => {
     expect(b).not.toHaveBeenCalled();
   });
 });
+
+describe("Bộ nhớ câu có tham số", () => {
+  const pm = new PhraseMemoryProvider([
+    { vi: "Tôi muốn mua {qty} chiếc, nếu mua số lượng này bạn có thể giảm giá thêm không?", zh: "我想买{qty}个，如果购买这个数量，您可以再给我优惠一些吗？" },
+    { vi: "Bạn có thể gửi cho tôi bảng thông số kỹ thuật chi tiết[ của {model}] không?", zh: "可以发一下[{model}的]详细技术参数吗？" },
+  ]);
+  it("khớp câu có số lượng và chép nguyên số", () => {
+    expect(pm.lookup("Tôi muốn mua 120 chiếc, nếu mua số lượng này bạn có thể giảm giá thêm không?", "vi", "zh")).toBe(
+      "我想买120个，如果购买这个数量，您可以再给我优惠一些吗？",
+    );
+    expect(pm.lookup("tôi muốn mua 50 chiếc nếu mua số lượng này bạn có thể giảm giá thêm không", "vi", "zh")).toBe(
+      "我想买50个，如果购买这个数量，您可以再给我优惠一些吗？",
+    );
+  });
+  it("giữ nguyên model, hỗ trợ phần tùy chọn", () => {
+    expect(pm.lookup("Bạn có thể gửi cho tôi bảng thông số kỹ thuật chi tiết của DS-2CD1043G0-I không?", "vi", "zh")).toBe(
+      "可以发一下DS-2CD1043G0-I的详细技术参数吗？",
+    );
+  });
+  it("không khớp câu khác nghĩa", () => {
+    expect(pm.lookup("Tôi muốn mua 50 chiếc", "vi", "zh")).toBeUndefined();
+  });
+});

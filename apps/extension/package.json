@@ -1,0 +1,20 @@
+{
+  "name": "@cca/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit -p . && node scripts/build.mjs",
+    "zip": "node scripts/build.mjs --zip"
+  },
+  "dependencies": {
+    "@cca/ai-assistant": "workspace:*",
+    "@cca/dictionary": "workspace:*",
+    "@cca/shared-types": "workspace:*",
+    "@cca/translation-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.0",
+    "esbuild": "^0.25.0"
+  }
+}

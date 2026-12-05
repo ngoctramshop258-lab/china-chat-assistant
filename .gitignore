@@ -5,3 +5,4 @@ dist/
 .env.*
 apps/extension/build/
 coverage/
+apps/pwa/public/ocr/

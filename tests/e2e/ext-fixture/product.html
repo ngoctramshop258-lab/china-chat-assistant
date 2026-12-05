@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>测试商品页（本地模拟，非真实网站）</title></head>
+<body>
+  <h1 id="title">海康威视DS-2CD1043G0-I网络摄像机</h1>
+  <p id="p1">这款产品有现货，今天下单明天可以发货。</p>
+  <ul><li id="li1">额定电压220V，频率50Hz</li><li id="li2">100个起批，批发价每个28元</li></ul>
+  <div id="shadow-host"></div>
+  <div id="chat"></div>
+  <input id="pw" type="password" value="secret-should-not-be-read">
+  <script>
+    const sr = document.getElementById("shadow-host").attachShadow({ mode: "open" });
+    sr.innerHTML = '<p id="sp">亲，改好价了，可以付款了。</p>';
+    setTimeout(() => {
+      const m = document.createElement("div");
+      m.id = "chat-msg";
+      m.textContent = "亲，这个已经是最低价了。";
+      document.getElementById("chat").appendChild(m);
+    }, 1500);
+  </script>
+</body>
+</html>

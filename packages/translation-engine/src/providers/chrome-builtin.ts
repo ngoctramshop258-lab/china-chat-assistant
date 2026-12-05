@@ -15,6 +15,16 @@ function getStatic(): TranslatorStatic | undefined {
   return (globalThis as unknown as { Translator?: TranslatorStatic }).Translator;
 }
 
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  return new Promise((res, rej) => {
+    const t = setTimeout(() => rej(new Error("Chrome dịch quá lâu, bỏ qua")), ms);
+    p.then(
+      (v) => (clearTimeout(t), res(v)),
+      (e) => (clearTimeout(t), rej(e)),
+    );
+  });
+}
+
 const CODES: Record<LangCode, string> = { vi: "vi", zh: "zh", "zh-Hant": "zh-Hant", en: "en" };
 
 /**
@@ -29,6 +39,7 @@ export class ChromeBuiltinProvider implements TranslationProvider {
   readonly understandsInstructions = false;
   readonly maxBytes = 20000;
   private cache = new Map<string, Promise<BuiltinTranslator>>();
+  constructor(private readonly timeoutMs = 15000) {}
 
   static isPresent(): boolean {
     return !!getStatic();
@@ -36,6 +47,17 @@ export class ChromeBuiltinProvider implements TranslationProvider {
 
   supports(s: LangCode, t: LangCode) {
     return s !== t && ChromeBuiltinProvider.isPresent();
+  }
+
+  /** Trạng thái mô hình của Chrome cho cặp ngôn ngữ (dùng cho giao diện). */
+  static async availability(source: LangCode = "zh", target: LangCode = "vi"): Promise<string> {
+    const T = getStatic();
+    if (!T) return "unavailable";
+    try {
+      return await T.availability({ sourceLanguage: CODES[source], targetLanguage: CODES[target] });
+    } catch {
+      return "unavailable";
+    }
   }
 
   private get(source: LangCode, target: LangCode): Promise<BuiltinTranslator> {
@@ -57,9 +79,17 @@ export class ChromeBuiltinProvider implements TranslationProvider {
   }
 
   async translate(text: string, source: LangCode, target: LangCode, _o: ProviderTranslateOptions): Promise<string> {
+    // Mô hình chưa tải xong: bắt đầu tải ngầm nhưng không bắt người dùng chờ – chuyển sang dịch vụ kế tiếp.
+    const a = await ChromeBuiltinProvider.availability(source, target);
+    if (a === "unavailable") throw new ProviderError(this.id, `Chrome không hỗ trợ ${source}→${target}`, "unsupported");
+    const pending = this.get(source, target);
+    if (a !== "available") {
+      pending.catch(() => undefined);
+      throw new ProviderError(this.id, "Chrome đang tải mô hình dịch trên máy, tạm thời chưa dùng được", "unsupported");
+    }
     try {
-      const tr = await this.get(source, target);
-      return await tr.translate(text);
+      const tr = await withTimeout(pending, this.timeoutMs);
+      return await withTimeout(tr.translate(text), this.timeoutMs);
     } catch (e) {
       if (e instanceof ProviderError) throw e;
       throw new ProviderError(this.id, (e as Error).message, "unsupported");

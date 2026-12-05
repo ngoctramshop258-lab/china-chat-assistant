@@ -2,16 +2,20 @@
   "name": "china-chat-assistant",
   "version": "0.1.0",
   "private": true,
-  "description": "Trợ lý dịch thuật và giao tiếp Trung – Việt cho người mua hàng trên các sàn Trung Quốc",
+  "description": "Tr\u1ee3 l\u00fd d\u1ecbch thu\u1eadt v\u00e0 giao ti\u1ebfp Trung \u2013 Vi\u1ec7t cho ng\u01b0\u1eddi mua h\u00e0ng tr\u00ean c\u00e1c s\u00e0n Trung Qu\u1ed1c",
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/pwa --noEmit && tsc -p apps/extension --noEmit",
     "dev:pwa": "pnpm --filter @cca/pwa dev",
     "build:pwa": "pnpm --filter @cca/pwa build",
     "build:extension": "pnpm --filter @cca/extension build",
-    "build": "pnpm build:pwa && pnpm build:extension"
+    "build": "pnpm build:pwa && pnpm build:extension",
+    "test:e2e": "node tests/e2e/pwa.e2e.mjs",
+    "zip:extension": "pnpm --filter @cca/extension zip"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "packageManager": "pnpm@10.28.0",
   "devDependencies": {
     "typescript": "^5.9.0",

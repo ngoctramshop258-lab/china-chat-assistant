@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>China Chat Assistant</title>
+  </head>
+  <body>
+    <header><img src="icons/icon-32.png" alt="" width="24" height="24" /><b>China Chat Assistant</b></header>
+    <div id="consent" class="notice" hidden>
+      <b>Chưa có dịch vụ dịch.</b> Bật MyMemory miễn phí? Văn bản cần dịch sẽ được gửi tới api.mymemory.translated.net (hạn mức ~5.000 ký tự/ngày).
+      <button id="enable-mm" class="primary">Đồng ý và bật</button>
+    </div>
+    <section>
+      <textarea id="input" placeholder="Gõ tiếng Việt hoặc dán tiếng Trung…"></textarea>
+      <div class="row">
+        <button id="go" class="primary">Dịch</button>
+        <button id="page">Dịch trang này</button>
+      </div>
+      <div id="out" class="out" hidden></div>
+      <div id="meta" class="meta"></div>
+      <div class="row"><button id="copy" hidden>📋 Sao chép kết quả</button></div>
+    </section>
+    <details>
+      <summary>Cài đặt</summary>
+      <label><input type="checkbox" id="selectionButton" /> Hiện nút “Dịch” khi bôi đen chữ Trung</label>
+      <label><input type="checkbox" id="floatingToolbar" /> Thanh công cụ nổi trên trang</label>
+      <label><input type="checkbox" id="autoSite" /> Tự động dịch trang trên website này</label>
+      <hr />
+      <label><input type="checkbox" id="allowExternal" /> Cho phép gửi văn bản tới dịch vụ bên ngoài</label>
+      <label><input type="checkbox" id="mmEnabled" /> MyMemory (miễn phí, có hạn mức)</label>
+      <input id="mmEmail" type="email" placeholder="Email (tăng hạn mức, tùy chọn)" />
+      <label><input type="checkbox" id="libreEnabled" /> LibreTranslate tự cài</label>
+      <input id="libreUrl" placeholder="http://localhost:5000" />
+      <label><input type="checkbox" id="aiEnabled" /> AI (Ollama / tương thích OpenAI)</label>
+      <input id="aiBaseUrl" placeholder="http://localhost:11434/v1" />
+      <input id="aiModel" placeholder="qwen2.5:7b" />
+      <input id="aiKey" type="password" placeholder="API key (để trống nếu dùng Ollama)" />
+      <div class="row"><button id="save" class="primary">Lưu</button><button id="health">Kiểm tra dịch vụ</button></div>
+      <div id="healthOut" class="meta"></div>
+      <p class="meta">Chrome 138+ trên máy tính: tự dùng bộ dịch on-device (miễn phí, không gửi dữ liệu) khi dịch trên trang.</p>
+    </details>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
