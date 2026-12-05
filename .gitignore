@@ -6,3 +6,5 @@ dist/
 apps/extension/build/
 coverage/
 apps/pwa/public/ocr/
+tests/e2e/screenshots/fail-*.png
+apps/extension/*.zip
