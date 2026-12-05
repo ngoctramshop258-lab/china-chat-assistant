@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { AppProvider } from "./lib/context";
+import { initDesktopBridge } from "./lib/desktop";
 import { createServices } from "./lib/services";
 import "./styles.css";
 
@@ -9,6 +10,7 @@ const root = createRoot(document.getElementById("root")!);
 
 createServices()
   .then(({ svc, settings }) => {
+    void initDesktopBridge();
     root.render(
       <StrictMode>
         <AppProvider svc={svc} initial={settings}>

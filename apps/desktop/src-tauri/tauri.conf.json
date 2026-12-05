@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "China Chat Assistant",
+  "version": "0.1.0",
+  "identifier": "vn.chinachat.assistant",
+  "build": {
+    "frontendDist": "../../pwa/dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "pnpm --filter @cca/pwa dev",
+    "beforeBuildCommand": "pnpm --filter @cca/pwa build"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "China Chat Assistant",
+        "url": "index.html#quick",
+        "width": 1100,
+        "height": 760,
+        "minWidth": 380,
+        "minHeight": 520,
+        "center": true
+      },
+      {
+        "label": "mini",
+        "title": "Dịch nhanh – China Chat",
+        "url": "index.html?mini=1#quick",
+        "width": 440,
+        "height": 600,
+        "minWidth": 360,
+        "minHeight": 420,
+        "alwaysOnTop": true,
+        "visible": false,
+        "skipTaskbar": true
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "publisher": "China Chat Assistant",
+    "shortDescription": "Trợ lý dịch Trung – Việt khi mua hàng Trung Quốc",
+    "longDescription": "Dịch và soạn tin nhắn Trung – Việt cho người mua hàng trên 1688, Taobao, Pinduoduo, Alibaba. Dữ liệu lưu trên máy.",
+    "category": "Productivity",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "wix": { "language": "vi-VN" },
+      "nsis": { "languages": ["Vietnamese", "English"], "displayLanguageSelector": false, "installMode": "currentUser" }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Quyền tối thiểu cho giao diện: sự kiện, cửa sổ, lưu file qua hộp thoại",
+  "windows": ["main", "mini"],
+  "permissions": ["core:default", "core:window:allow-hide", "core:window:allow-show", "core:window:allow-set-focus"]
+}

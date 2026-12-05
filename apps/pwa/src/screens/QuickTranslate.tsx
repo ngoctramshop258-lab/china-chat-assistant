@@ -6,6 +6,7 @@ import { CopyButton, GlossaryExplain, ProviderBadge, SpeakButton, Warnings } fro
 import { ProviderNotice } from "../components/ProviderNotice";
 import { useTranslator } from "../components/useTranslator";
 import { useApp } from "../lib/context";
+import { QUICK_TEXT_EVENT } from "../lib/desktop";
 import { pasteText } from "../lib/util";
 
 const MODES: { id: TranslationMode; label: string }[] = [
@@ -27,16 +28,16 @@ export function QuickTranslate({ initialText = "" }: { initialText?: string }) {
   const timer = useRef<number | undefined>(undefined);
   const aiOn = !!svc.ai && settings.ai.useForTranslation;
 
-  const run = async (dir: "vi>zh" | "zh>vi") => {
+  const run = async (dir: "vi>zh" | "zh>vi", text?: string) => {
     setBackCheck("");
     if (dir === "vi>zh") {
-      const r = await translate(vi, "zh", { source: "vi", tone });
+      const r = await translate(text ?? vi, "zh", { source: "vi", tone });
       if (r) {
         setZh(r.text);
         setResult(r);
       }
     } else {
-      const r = await translate(zh, "vi", { source: "auto" });
+      const r = await translate(text ?? zh, "vi", { source: "auto" });
       if (r) {
         setVi(r.text);
         setResult(r);
@@ -59,6 +60,27 @@ export function QuickTranslate({ initialText = "" }: { initialText?: string }) {
   useEffect(() => {
     if (initialText) run(initialIsZh ? "zh>vi" : "vi>zh");
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Bản desktop: Ctrl+Shift+Space gửi nội dung clipboard vào đây và dịch ngay.
+  const runRef = useRef(run);
+  runRef.current = run;
+  useEffect(() => {
+    const on = (e: Event) => {
+      const text = String((e as CustomEvent<string>).detail ?? "").trim();
+      if (!text) return;
+      const zhText = isChinese(detectLanguage(text).lang);
+      if (zhText) {
+        setZh(text);
+        setLastEdited("zh");
+      } else {
+        setVi(text);
+        setLastEdited("vi");
+      }
+      runRef.current(zhText ? "zh>vi" : "vi>zh", text);
+    };
+    window.addEventListener(QUICK_TEXT_EVENT, on);
+    return () => window.removeEventListener(QUICK_TEXT_EVENT, on);
   }, []);
 
   const suggestions = useMemo(() => (lastEdited === "vi" && vi.length > 4 ? suggestScenarios(vi, 2) : []), [vi, lastEdited]);

@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { isDesktop } from "../lib/desktop";
 
 /** Đăng ký service worker; khi có bản mới thì hỏi người dùng trước khi cập nhật. */
 export function UpdatePrompt() {
   const [update, setUpdate] = useState<null | (() => Promise<void>)>(null);
   useEffect(() => {
-    if (!("serviceWorker" in navigator) || import.meta.env.DEV) return;
+    // Bản desktop đã có file cục bộ, không cần service worker.
+    if (!("serviceWorker" in navigator) || import.meta.env.DEV || isDesktop()) return;
     import("virtual:pwa-register").then(({ registerSW }) => {
       const updateSW = registerSW({
         onNeedRefresh() {

@@ -1,3 +1,5 @@
+import { isDesktop, saveFileDesktop } from "./desktop";
+
 export async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
@@ -37,7 +39,12 @@ export function speak(text: string, lang: "zh" | "vi"): boolean {
   return true;
 }
 
-export function download(filename: string, content: string | Blob, type = "application/json") {
+export async function download(filename: string, content: string | Blob, type = "application/json"): Promise<void> {
+  if (isDesktop()) {
+    // WebView của bản desktop không có trình quản lý tải xuống: dùng hộp thoại lưu file.
+    await saveFileDesktop(filename, typeof content === "string" ? content : await content.text());
+    return;
+  }
   const blob = content instanceof Blob ? content : new Blob([content], { type });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -54,4 +61,22 @@ export function fmtDate(ts: number): string {
 
 export function errorMessage(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
+}
+
+/** In nội dung HTML (xuất PDF) bằng iframe ẩn – chạy được cả trên web lẫn bản desktop. */
+export function printHtml(html: string) {
+  const frame = document.createElement("iframe");
+  frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  document.body.appendChild(frame);
+  const doc = frame.contentDocument!;
+  doc.open();
+  doc.write(html);
+  doc.close();
+  const go = () => {
+    frame.contentWindow!.focus();
+    frame.contentWindow!.print();
+    setTimeout(() => frame.remove(), 60_000);
+  };
+  if (doc.readyState === "complete") setTimeout(go, 100);
+  else frame.onload = go;
 }

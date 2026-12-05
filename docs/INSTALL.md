@@ -13,9 +13,15 @@
 1. Mở địa chỉ web bằng **Chrome** → menu ⋮ → **Cài đặt ứng dụng** (hoặc nút “Cài đặt ứng dụng” trong màn hình Tổng quan).
 2. Sau khi cài, trong ứng dụng Taobao/1688: bôi đen chữ → **Chia sẻ** → chọn **ChinaChat** → bản dịch hiện ngay.
 
-### 3. Trên máy tính Windows
-- **Cách nhanh (hiện có):** mở địa chỉ web bằng Chrome hoặc Edge → biểu tượng “Cài đặt” trên thanh địa chỉ. Ứng dụng có cửa sổ riêng, ghim được vào taskbar.
-- **Bản cài đặt EXE/MSI (Tauri):** chưa phát hành – xem DEVELOPMENT_STATUS.md.
+### 3. Trên máy tính Windows 10/11 (bản cài đặt)
+1. Tải `China Chat Assistant_x.y.z_x64_vi-VN.msi` (hoặc `..._x64-setup.exe`) từ mục **Releases** / **Actions → Desktop Windows → Artifacts** của repo.
+2. Chạy file cài đặt. Nếu Windows SmartScreen cảnh báo (bản chưa ký số), bấm **More info → Run anyway**.
+3. Máy thiếu WebView2 (Windows 10 cũ) sẽ được tự cài.
+4. Dùng:
+   - Bấm **X** chỉ ẩn xuống **khay hệ thống** (góc phải taskbar); thoát bằng chuột phải biểu tượng khay → **Thoát**.
+   - **Ctrl+Shift+Space** ở bất kỳ đâu: mở **cửa sổ dịch nhanh** luôn nổi, tự dán và dịch nội dung vừa sao chép. Bấm lại để ẩn.
+   - Mở ứng dụng lần nữa chỉ đưa cửa sổ cũ lên (không chạy thêm tiến trình).
+- Cách khác không cần cài: mở địa chỉ PWA bằng Chrome/Edge → “Cài đặt ứng dụng”.
 
 ### 4. Chrome Extension (dịch trực tiếp trên Taobao, 1688…)
 1. Giải nén file `china-chat-assistant-extension-0.1.0.zip` vào một thư mục cố định (đừng xóa sau khi cài).
@@ -51,8 +57,17 @@ node tests/e2e/extension.e2e.mjs
 # Nếu playwright cài ở nơi khác: PLAYWRIGHT_MODULE=/đường/dẫn/playwright/index.mjs node tests/e2e/pwa.e2e.mjs
 ```
 
+### Build bản Windows
+```bash
+# Trên Windows (cần Rust, WebView2, Visual Studio Build Tools):
+pnpm --filter @cca/desktop build      # → apps/desktop/src-tauri/target/release/bundle/{msi,nsis}
+pnpm --filter @cca/desktop dev        # chạy thử với hot reload
+```
+Không có máy Windows: đẩy tag `v0.x.y` hoặc chạy workflow **Desktop Windows** trên GitHub Actions – file MSI/EXE nằm ở mục Artifacts.
+Linux (để kiểm tra): cần `libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev`, rồi `npx tauri build --no-bundle` trong `apps/desktop`.
+
 ## C. Đưa PWA lên mạng (miễn phí)
 
 PWA cần HTTPS để cài được trên iPhone/Android. Thư mục cần đưa lên: `apps/pwa/dist/` (đường dẫn tương đối, chạy được ở thư mục con).
-Các lựa chọn miễn phí: GitHub Pages, Cloudflare Pages, Netlify. Ví dụ Cloudflare Pages: tạo project → upload thư mục `dist` → nhận địa chỉ `https://<tên>.pages.dev`.
+Các lựa chọn miễn phí: GitHub Pages (repo công khai – workflow `.github/workflows/pages.yml` đã có sẵn, chỉ cần Settings → Pages → Source: GitHub Actions), Cloudflare Pages, Netlify. Ví dụ Cloudflare Pages: tạo project → upload thư mục `dist` → nhận địa chỉ `https://<tên>.pages.dev`.
 Không cần máy chủ riêng hay cơ sở dữ liệu: toàn bộ dữ liệu nằm trên thiết bị người dùng.

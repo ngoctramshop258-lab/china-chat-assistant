@@ -196,3 +196,8 @@ progress { width: 100%; height: 10px; }
   .composer { bottom: 64px; }
   .toast { bottom: 110px; }
 }
+
+/* Cửa sổ dịch nhanh (desktop) */
+.app.mini .content { padding: 10px; }
+.app.mini .split { grid-template-columns: 1fr; }
+.app.mini textarea { min-height: 110px; }

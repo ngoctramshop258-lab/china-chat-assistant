@@ -27,6 +27,8 @@ const NAV: { id: Route; label: string; icon: string }[] = [
 // Thanh điều hướng dưới trên điện thoại: 5 mục chính.
 const MOBILE_NAV: Route[] = ["quick", "chat", "seller", "history", "settings"];
 
+const MINI = new URLSearchParams(location.search).get("mini") === "1";
+
 function readRoute(): Route {
   const h = location.hash.replace(/^#\/?/, "").split("?")[0] as Route;
   return NAV.some((n) => n.id === h) ? h : "quick";
@@ -57,6 +59,19 @@ export function App() {
     const dark = settings.theme === "dark" || (settings.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
     root.dataset.theme = dark ? "dark" : "light";
   }, [settings.theme]);
+
+  // Cửa sổ dịch nhanh của bản desktop (?mini=1): chỉ hiện màn hình Dịch nhanh, gọn nhẹ.
+  if (MINI) {
+    return (
+      <div className="app mini">
+        <main>
+          <div className="content">
+            <QuickTranslate initialText={shared} />
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   const go = (r: Route) => {
     location.hash = r;

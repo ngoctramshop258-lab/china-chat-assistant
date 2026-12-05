@@ -71,6 +71,8 @@ china-chat-assistant/
 │   │   ├── src/components/  Thẻ kết quả, nút sao chép/nghe, cảnh báo dịch vụ…
 │   │   ├── src/lib/         services (khởi tạo engine + DB), settings, context, util
 │   │   └── scripts/         copy-ocr-assets.mjs (đóng gói dữ liệu OCR để chạy offline)
+│   ├── desktop/             Windows (Tauri 2): src-tauri/ (Rust: khay, phím tắt, cửa sổ dịch nhanh,
+│   │                        lưu file), dùng lại bản build của apps/pwa
 │   └── extension/           Chrome Extension MV3
 │       ├── src/             background (service worker), content (trang), popup, builtin
 │       ├── public/          manifest.json, popup.html/css, icons, _locales
@@ -89,7 +91,7 @@ china-chat-assistant/
 └── docs/                    INSTALL, USER_GUIDE, SECURITY, ARCHITECTURE, API_CONFIG
 ```
 
-`apps/desktop/` **chưa được tạo** – sẽ thêm ở giai đoạn 4 (xem DEVELOPMENT_STATUS.md); không tạo thư mục rỗng.
+CI/CD: `.github/workflows/` – `ci.yml` (test + build + zip extension), `desktop-windows.yml` (MSI/EXE trên windows-latest), `pages.yml` (đưa PWA lên GitHub Pages khi repo công khai).
 
 ## 5. Thiết kế dữ liệu (IndexedDB `china-chat-assistant`, phiên bản 1)
 
@@ -148,8 +150,8 @@ Khi nhập: kiểm tra định dạng → gộp theo `id`: chỉ có một bên 
 | 1. Phân tích | Tài liệu này | ✅ |
 | 2. Core engine | translation-engine, dictionary, ai-assistant, database, ocr-engine + 82 unit test | ✅ |
 | 3. Giao diện | PWA 9 màn hình, tích hợp dịch 2 chiều, Smart Seller, quản lý dữ liệu | ✅ MVP |
-| 4. Đa nền tảng | PWA iPhone/Android ✅ · Chrome Extension ✅ MVP · Windows Tauri ⏳ | Một phần |
+| 4. Đa nền tảng | PWA iPhone/Android ✅ · Chrome Extension ✅ MVP · Windows Tauri ✅ mã nguồn, build MSI qua GitHub Actions | Gần xong |
 | 5. Kiểm thử | Unit ✅ · E2E PWA (17 bước) ✅ · E2E Extension (5 bước, trang mô phỏng) ✅ · kiểm thử trên site thật ⏳ · hiệu năng ⏳ | Một phần |
-| 6. Đóng gói | Zip extension ✅ · PWA dist ✅ · MSI ⏳ · hosting PWA ⏳ | Một phần |
+| 6. Đóng gói | Zip extension ✅ · PWA dist ✅ · MSI/EXE qua CI ⏳ chờ chạy lần đầu · hosting PWA ⏳ | Một phần |
 
 Chi tiết từng hạng mục còn thiếu: `DEVELOPMENT_STATUS.md`.

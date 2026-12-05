@@ -12,7 +12,7 @@ Gõ tiếng Việt → câu tiếng Trung tự nhiên để gửi shop. Shop tr�
 | Smart Seller: 19 tình huống × 5 văn phong, mẫu câu offline, AI tùy chọn | ✅ |
 | Từ điển 12 nhóm ngành (~250 thuật ngữ) + thuật ngữ của bạn | ✅ |
 | Lịch sử, sao lưu/khôi phục JSON (gộp, không ghi đè), mật khẩu, CSV, PDF | ✅ |
-| Windows EXE/MSI (Tauri) | ⏳ giai đoạn tiếp theo |
+| **Windows** (Tauri 2): khay hệ thống, Ctrl+Shift+Space mở cửa sổ dịch nhanh với nội dung clipboard, chạy 1 phiên bản, lưu file bằng hộp thoại | ✅ mã nguồn, đã chạy thử bản Linux; MSI/EXE build bằng GitHub Actions |
 
 Chi tiết trung thực về những gì đã/chưa làm: [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 

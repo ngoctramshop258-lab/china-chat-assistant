@@ -15,6 +15,7 @@
     "@cca/ocr-engine": "workspace:*",
     "@cca/shared-types": "workspace:*",
     "@cca/translation-engine": "workspace:*",
+    "@tauri-apps/api": "^2.13.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

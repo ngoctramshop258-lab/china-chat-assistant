@@ -3,7 +3,7 @@ import type { Conversation } from "@cca/shared-types";
 import { useEffect, useState } from "react";
 import type { Route } from "../App";
 import { useApp } from "../lib/context";
-import { download, errorMessage, fmtDate } from "../lib/util";
+import { download, errorMessage, fmtDate, printHtml } from "../lib/util";
 import { STATUS_LABEL, openConversation } from "./Conversation";
 
 export function HistoryScreen({ go: _go }: { go: (r: Route) => void }) {
@@ -65,10 +65,8 @@ export function HistoryScreen({ go: _go }: { go: (r: Route) => void }) {
   };
 
   const exportPdf = () => {
-    const w = window.open("", "_blank");
-    if (!w) return toast("Trình duyệt chặn cửa sổ mới");
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-    w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Lịch sử hội thoại ${stamp}</title>
+    printHtml(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Lịch sử hội thoại ${stamp}</title>
       <style>body{font-family:system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;margin:24px;font-size:12px}h2{margin:18px 0 4px}
       table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4px;vertical-align:top;text-align:left}</style></head><body>
       <h1>Lịch sử hội thoại – China Chat Assistant</h1><p>Xuất ngày ${fmtDate(Date.now())}</p>
@@ -81,8 +79,7 @@ export function HistoryScreen({ go: _go }: { go: (r: Route) => void }) {
         </table>`,
         )
         .join("")}
-      <script>window.onload=()=>window.print()</script></body></html>`);
-    w.document.close();
+      </body></html>`);
   };
 
   return (
