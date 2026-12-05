@@ -1,0 +1,22 @@
+{
+  "description": "Bộ dữ liệu kiểm thử (Phần 13). expected_vi / expected_zh là bản dịch tham khảo do người soạn, dùng cho phrasebook và đánh giá thủ công chất lượng dịch vụ dịch.",
+  "cases": [
+    { "id": "zh-common-1", "type": "common", "lang": "zh", "text": "你好，在吗？", "expected_vi": "Xin chào, shop có đó không?" },
+    { "id": "zh-common-2", "type": "common", "lang": "zh", "text": "亲，有什么可以帮您的吗？", "expected_vi": "Chào bạn, mình có thể giúp gì cho bạn?" },
+    { "id": "zh-trade-1", "type": "trade", "lang": "zh", "text": "这款产品有现货，今天下单明天可以发货。", "expected_vi": "Sản phẩm này hiện có sẵn hàng. Nếu đặt hôm nay thì ngày mai có thể gửi hàng." },
+    { "id": "zh-trade-2", "type": "trade", "lang": "zh", "text": "100个起批，批发价每个28元，包邮。", "expected_vi": "Mua sỉ tối thiểu 100 chiếc, giá sỉ 28 tệ mỗi chiếc, miễn phí vận chuyển.", "protected": ["100", "28"] },
+    { "id": "zh-trade-3", "type": "trade", "lang": "zh", "text": "亲，这个已经是最低价了，不能再便宜了。", "expected_vi": "Bạn ơi, đây đã là giá thấp nhất rồi, không thể rẻ hơn được nữa." },
+    { "id": "zh-tech-1", "type": "technical", "lang": "zh", "text": "额定电压220V，频率50Hz，额定功率1500W。", "expected_vi": "Điện áp định mức 220V, tần số 50Hz, công suất định mức 1500W.", "protected": ["220", "50", "1500"] },
+    { "id": "zh-tech-2", "type": "technical", "lang": "zh", "text": "海康威视DS-2CD1043G0-I网络摄像机，400万像素，支持POE供电。", "expected_vi": "Camera IP Hikvision DS-2CD1043G0-I, 4 megapixel, hỗ trợ cấp nguồn PoE.", "protected": ["DS-2CD1043G0-I"] },
+    { "id": "zh-units-1", "type": "units", "lang": "zh", "text": "尺寸：120×60×45cm，净重3.5kg，坑距400mm。", "expected_vi": "Kích thước: 120×60×45cm, trọng lượng tịnh 3,5kg, khoảng cách tâm xả 400mm.", "protected": ["120", "60", "45", "3.5", "400"] },
+    { "id": "zh-model-1", "type": "model", "lang": "zh", "text": "型号XR-500和XR-500S有什么区别？", "expected_vi": "Model XR-500 và XR-500S khác nhau thế nào?", "protected": ["XR-500", "XR-500S"] },
+    { "id": "zh-ambiguous-1", "type": "ambiguous", "lang": "zh", "text": "这个可以拍吗？", "expected_vi": "Cái này có thể đặt mua (bấm mua) được không?", "note": "拍 trên Taobao nghĩa là bấm đặt hàng, không phải 'chụp ảnh'." },
+    { "id": "zh-ambiguous-2", "type": "ambiguous", "lang": "zh", "text": "亲，改好价了，可以付款了。", "expected_vi": "Bạn ơi, shop đã sửa giá rồi, bạn có thể thanh toán.", "note": "改价 = shop sửa giá đơn hàng." },
+    { "id": "zh-trad-1", "type": "traditional", "lang": "zh-Hant", "text": "請問這個產品還有貨嗎？", "expected_vi": "Cho hỏi sản phẩm này còn hàng không?" },
+    { "id": "vi-trade-1", "type": "trade", "lang": "vi", "text": "Tôi muốn mua 50 chiếc, nếu mua số lượng này bạn có thể giảm giá thêm không?", "expected_zh": "我想买50个，如果购买这个数量，您可以再给我优惠一些吗？", "protected": ["50"] },
+    { "id": "vi-common-1", "type": "common", "lang": "vi", "text": "Shop có loại 220V không?", "expected_zh": "请问这款产品有220V电压的版本吗？", "protected": ["220"] },
+    { "id": "vi-nodiacritics-1", "type": "common", "lang": "vi", "text": "shop co hang khong", "expected_zh": "有货吗？" },
+    { "id": "en-1", "type": "common", "lang": "en", "text": "How much is the shipping fee?" }
+  ],
+  "long_chat": "亲，您好！这款产品有现货。\n今天下单明天可以发货。\n100个起批，批发价每个28元。\n额定电压220V，频率50Hz。\n型号XR-500，保修一年。\n如果有质量问题，七天无理由退货。"
+}

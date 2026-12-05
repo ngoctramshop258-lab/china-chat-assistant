@@ -1,0 +1,13 @@
+{
+  "name": "@cca/ocr-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@cca/shared-types": "workspace:*",
+    "tesseract.js": "^7.0.0",
+    "@tesseract.js-data/chi_sim": "1.0.0"
+  }
+}
